@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ui practice</title>
+    <link rel="stylesheet" href="ject 1.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profil-section">
+                <div class="avatar"></div>
+                <h3>Dwi anjai</h3>
+                <p>Pro dev</p>
+            </div>
+            <nav class="nav-menu">
+                <div class="nav-item active"><span>Overview</span></div>
+                <div class="nav-item"><span>Analytics</span></div>
+                <div class="nav-item"><span>Settings</span></div>
+                <div class="nav-item logout"><span>Logout</span></div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Project Console</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="Search tasks...">
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="card stat-card">
+                    <div class="card stat-card">
+                    <span>Traffic</span>
+                    <h4>1.2m</h4>
+                    <div class="progress-bar"><div class="fill" style="width: 75%;"></div></div>
+                 </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-inner">
+                        <span>Revenue</span>
+                        <h4>$45.2K</h4>
+                        <div class="progress-bar"><div class="fill" style="width: 40%;"></div></div>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="card-inner">
+                        <span>Uptime</span>
+                        <h4>99.9%</h4>
+                        <div class="progress-bar"><div class="fill" style="width: 99%;"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-table-section">
+                <div class="card table-card">
+                    <h3>Recent Deployments</h3>
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nexus Core</td>
+                                <td><span class="badge success">Live</span></td>
+                                <td>Oct 12</td>
+                                <td><button class="btn-mini">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Alpha API</td>
+                                <td><span class="badge warning">Pending</span></td>
+                                <td>Oct 14</td>
+                                <td><button class="btn-mini">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+</body>
+</html>

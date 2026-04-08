@@ -1,0 +1,92 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.daftar-tugas {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tugas-item {
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.tugas-item.selesai {
+    background-color: #f0f0f0;
+    text-decoration: line-through;
+    color: #666;
+}
+
+.tugas-item input[type="checkbox"] {
+    margin-right: 20px;
+}
+
+.tugas-item .actions {
+    display: flex;
+    align-items: center;
+}
+
+.tugas-item .action button {
+    background-color: transparent;
+    border: none;
+    color: #2980b9;
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+.tugas-item .action button:hover {
+    color: #1b4f72;
+}
+
+.tambah-tugas {
+    display: flex;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.tambah-tugas input[type="text"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.tambah-tugas button {
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.tambah-tugas button:hover {
+    background-color: #1b4f72;
+}

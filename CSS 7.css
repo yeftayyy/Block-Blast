@@ -1,0 +1,79 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: grid;
+    place-content: center;
+    background-color: black;
+}
+
+button {
+    outline: none;
+    padding: 20px 40px;
+    font-size: 2rem;
+    position: relative;
+    background: transparent;
+    color: yellow;
+    text-transform: uppercase;
+    border: 3px solid red;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 40px;
+}
+button:hover {
+    color: black;
+}
+
+button span {
+    transition: all 0.7s;
+    z-index: -1;
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 25%;
+    background-color: yellow;
+}
+
+button .first {
+    right: 100%;
+    top: 0;
+}
+
+button:hover .first {
+    top: 0;
+    right: 0;
+}
+
+button .second {
+    left: 25%;
+    top: -100%;
+}
+
+button:hover .second {
+    top: 0;
+    left: 50%;
+}
+
+button .third {
+    left: 50%;
+    top: 100%;
+}
+
+button:hover .third {
+    top: 0;
+    left: 25%;
+}
+
+button .fourth {
+    left: 100%;
+    top: 0;
+}
+
+button:hover .fourth {
+    top: 0;
+    left: 0;
+}

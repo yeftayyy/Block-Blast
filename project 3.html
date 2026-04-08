@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>abt.com</title>
+
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --bg: #f5f6fa;
+            --text: #2d3436;
+            --card: #ffffff;
+        }
+
+        body.dark {
+            --bg: #1e1e1e;
+            --text: #f5f5f5;
+            --card: #2c2c2c;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: var(--card);
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            background: linear-gradient(120deg, #6c5ce7, #00cec9);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+        }
+
+        .hero button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            border: none;
+            background: white;
+            color: black;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+            gap: 20px;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 6px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: var(--card);
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.6s;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media(max-width:600px) {
+            .hero h1 { font-size: 32px;}
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div>🚀 MySite</div>
+        <div>
+            <a href="nda 1.html">About</a>
+            <a href="Project 1.html">Features</a>
+            <a href="project 2.html">App</a>
+            <a href="HTML 26.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Yea ga tau napa kayaknya ini semua hampa kali</h1>
+        <p id="heroText">Welcome!</p>
+        <button onclick="scrollToSection('about')">Mulai</button>
+    </div>
+
+    <section id="about" class="fade">
+        <h2>About</h2>
+        <p>ga tau sih, pokoknya udh mulai hampa aja karna dicuekin gini</p>
+    </section>
+
+    <section id="features" class="fade">
+        <h2>Features</h2>
+        <div class="grid">
+            <div class="card">🌙 Dark Mode</div>
+            <div class="card">💾 Local Storage</div>
+            <div class="card">✨ Animasi Scroll</div>
+            <div class="card">📱 Responsive</div>
+        </div>
+    </section>
+
+    <section id="app" class="fade">
+        <h2>Mini App</h2>
+
+        <input type="text" id="nameInput" placeholder="Nama kamu">
+        <button onclick="saveName()">Simpan</button>
+
+        <p id="greet"></p>
+
+        <h3>To Do List</h3>
+        <input type="text" id="todoInput">
+        <button onclick="addTodo()">Tambah</button>
+        <div id="todoList"></div>
+
+        <h3>Tema</h3>
+        <button onclick="toggleDark()">Dark Mode</button>
+    </section>
+
+    <section id="contact" class="fade">
+        <h2>Contact</h2>
+        <p>Email: yefta@gmail.com</p>
+    </section>
+
+    <footer>
+        © 2026 Website Pro
+    </footer>
+
+    <script>
+
+        function scrollToSection(id){
+            document.getElementById(id).scrollIntoView();
+        }
+
+        const fades = document.querySelectorAll('.fade');
+        window.addEventListener('scroll', () => {
+            fades.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if(top < window.innerHeight - 100){
+                    el.classList.add('show');
+                }
+            });
+        });
+
+        function toggleDark() {
+            document.body.classList.toggle("dark");
+            localStorage.setItem("dark", document.body.classList.contains("dark"));
+        }
+
+        if(localStorage.getItem("dark") === "true") {
+            document.body.classList.add("dark");
+        }
+
+        function saveName() {
+            const name = document.getElementById("nameInput").value;
+            localStorage.setItem("name", name);
+            showName();
+        }
+
+        function showName() {
+            const name = localStorage.getItem("name");
+            document.getElementById("greet").textContent =
+             name ? "Halo, " + name : "";
+            document.getElementById("heroText").textContent =
+             name ? "Halo, " + name + " 👋": "Selamat datang 👋";
+        }
+        showName();
+
+        function addTodo() {
+            const input = document.getElementById("todoInput");
+            const todos = JSON.parse(localStorage.getItem("todos") || "[]" );
+
+            todos.push(input.value);
+            localStorage.setItem("todos", JSON.stringify(todos));
+            input.value = "";
+            renderTodos();
+        }
+
+        function renderTodos() {
+            const list = document.getElementById("todoList");
+            list.innerHTML = "";
+            const todos = JSON.parse(localStorage.getItem("todos") || "[]");
+
+            todos.forEach((t, i) => {
+                const div = document.createElement("div");
+                div.className = "todo-item";
+                div.innerHTML = `
+                 <span>${t}</span>
+                 <button onclick="deleteTodo(${i})">X</button>
+                 `;
+                 list.appendChild(div);
+            });
+        }
+
+        function deleteTodo(i) {
+            const todos = JSON.parse(localStorage.getItem("todos"));
+            todos.splice(i,1);
+            localStorage.setItem("todos", JSON.stringify(todos));
+            renderTodos();
+        }
+
+        renderTodos();
+    </script>
+
+</body>
+</html>

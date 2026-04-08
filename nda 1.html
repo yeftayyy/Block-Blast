@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For you</title>
+
+    <style>
+        :root {
+            --bg-color: #fdfaf7;
+            --text-color: #4a4a4a;
+            --accent-color:#d4a373;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Georgia', serif;
+            color: var(--text-color);
+        }
+
+        .container {
+            text-align: center;
+            transition: opacity 1s ease-in;
+        }
+
+        .card {
+            background: #fff;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            max-width: 350px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translate(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-weight: 300;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .line {
+            width: 30px;
+            height: 1px;
+            background: var(--accent-color);
+            margin: 20px auto;
+            transition: width 0.5s;
+        }
+
+        .card:hover .line {
+            width: 100px;
+        }
+
+        .content {
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: all 0.8s ease;
+            font-style: italic;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .card:hover .content {
+            height: 150px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #999;
+        }
+
+        .heart {
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1>Dear You.</h1>
+            <div class="line"></div>
+
+            <div class="heart"></div>
+
+            <div class="content">
+                Rindu kali aku, pen ku haol hhe
+            </div>
+
+            <div class="footer">Touch To Open</div>
+        </div>
+    </div>
+    
+</body>
+</html>

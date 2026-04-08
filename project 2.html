@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Dev Dashboard</title>
+    <link rel="stylesheet" href="ject 2.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <main class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile">
+                <div class="avatar"></div>
+                <h3>Dev Master</h3>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active">Analytics</li>
+                    <li>Projects</li>
+                    <li>Settings</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <section class="main-content">
+            <header>
+                <h1 id="greeting">Welcome Back!</h1>
+                <div id="clock">00:00:00</div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="card" id="card-cpu">
+                    <h4>CPU Usage</h4>
+                    <div class="progress-bar"><div class="fill" style="width: 65%"></div></div>
+                    <p>65% - Stable</p>
+                </div>
+                <div class="card" id="card-tasks">
+                    <h4>Active Tasks</h4>
+                    <ul id="task-list">
+                        </ul>
+                </div>
+                <div class="card chart-container">
+                    <h4>Performance Trend</h4>
+                    <canvas id="miniChart"></canvas>
+                </div>
+            </div>
+
+            <div class="action-panel">
+                <input type="text" id="taskInput" placeholder="Add new sprint task...">
+                <button onclick="addTask()">Deploy Task</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js1.js"></script>
+</body>
+</html>
